@@ -1,0 +1,19 @@
+{
+  "name": "dopamine-land",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource/bagel-fat-one": "^5.3.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

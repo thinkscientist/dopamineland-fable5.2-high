@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Dopamine Land</title>
+    <meta name="description" content="Dopamine Land — an interactive feast for the senses. Pop it, squish it, spin it, push the button." />
+    <meta name="theme-color" content="#ff2e93" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff2e93'/%3E%3Ccircle cx='22' cy='22' r='9' fill='%23fff' opacity='.85'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body class="locked">
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- scroll length lives here; the world is drawn on the fixed canvas -->
+    <div id="track" aria-hidden="true"></div>
+
+    <header class="hud hud-top">
+      <a class="brand" href="#" data-goto="0" aria-label="Dopamine Land — back to the start">
+        <span class="brand-dot"></span>dopamine land
+      </a>
+      <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Toggle sound">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">sound on</span>
+      </button>
+    </header>
+
+    <main id="captions">
+      <h1 class="sr-only">Dopamine Land</h1>
+
+      <section class="caption caption-hero" data-zone="0">
+        <p class="body">A feast for the senses. Everything here wants to be touched.</p>
+        <p class="hint"><span class="mouse" aria-hidden="true"></span>scroll to tumble in</p>
+      </section>
+
+      <section class="caption" data-zone="1">
+        <p class="kicker">01 — touch</p>
+        <h2 class="word" data-word="POP">POP</h2>
+        <p class="body">Four hundred gumballs, zero consequences. Drag your cursor straight through them.</p>
+      </section>
+
+      <section class="caption" data-zone="2">
+        <p class="kicker">02 — feel</p>
+        <h2 class="word" data-word="SQUISH">SQUISH</h2>
+        <p class="body">It's jelly. Stroke it, poke it, give it a good slap. It likes it.</p>
+      </section>
+
+      <section class="caption" data-zone="3">
+        <p class="kicker">03 — hear</p>
+        <h2 class="word" data-word="WHOOSH">WHOOSH</h2>
+        <p class="body">Steer with your cursor. Click to send a shockwave down the pipe.</p>
+      </section>
+
+      <section class="caption" data-zone="4">
+        <p class="kicker">04 — taste</p>
+        <h2 class="word" data-word="YUM">YUM</h2>
+        <p class="body">Zero calories. Grab the donut and give it a proper spin.</p>
+      </section>
+
+      <section class="caption" data-zone="5">
+        <p class="kicker">05 — everything</p>
+        <h2 class="word" data-word="MORE">MORE</h2>
+        <p class="body">You know what to do. <span id="presses">Push the button.</span></p>
+      </section>
+    </main>
+
+    <nav class="dots" aria-label="Zones">
+      <button type="button" data-goto="0" aria-label="Hello"><span>hello</span></button>
+      <button type="button" data-goto="1" aria-label="Pop"><span>pop</span></button>
+      <button type="button" data-goto="2" aria-label="Squish"><span>squish</span></button>
+      <button type="button" data-goto="3" aria-label="Whoosh"><span>whoosh</span></button>
+      <button type="button" data-goto="4" aria-label="Yum"><span>yum</span></button>
+      <button type="button" data-goto="5" aria-label="More"><span>more</span></button>
+    </nav>
+
+    <aside class="hud meter" id="meter" aria-live="off">
+      <div class="meter-row">
+        <span class="meter-label">dopamine</span>
+        <span class="meter-level" id="level">curious</span>
+      </div>
+      <div class="meter-num" id="score">000,000</div>
+      <div class="meter-bar"><i id="bar"></i></div>
+    </aside>
+
+    <div id="toasts" aria-hidden="true"></div>
+    <div id="pops" aria-hidden="true"></div>
+    <div id="cursor" aria-hidden="true"></div>
+
+    <div id="gate">
+      <div class="gate-inner">
+        <p class="gate-kicker">welcome to</p>
+        <div class="gate-title" aria-hidden="true">
+          <span class="gate-line" data-text="DOPAMINE"></span>
+          <span class="gate-line" data-text="LAND"></span>
+        </div>
+        <p class="gate-tag">an absolute feast for the senses</p>
+        <button class="cta" id="enter" type="button" disabled><span>warming up…</span></button>
+        <button class="quiet" id="enter-quiet" type="button">or sneak in without sound</button>
+        <p class="gate-note">Bright colours, motion and music ahead.</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
